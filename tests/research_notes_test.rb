@@ -39,6 +39,14 @@ class ResearchNotesTest < Minitest::Test
     )
   end
 
+  def test_coauthor_prefix_is_lowercase_for_publications_and_notes_only
+    %w[publication note preprint thesis].each do |kind|
+      entry = @entry.merge('entry_kind' => kind, 'coauthors' => 'Gary Greaves')
+      prefix = %w[publication note].include?(kind) ? 'with' : 'With'
+      assert_includes render(entry), %Q{<p class="bib-entry__coauthors">#{prefix} Gary Greaves</p>}
+    end
+  end
+
   def test_ntu_thesis_placeholder_precedes_existing_thesis_bibliography
     page = File.read(File.expand_path('../_pages/research.md', __dir__))
     thesis = page[/<section id="thesis".*?<\/section>/m]
