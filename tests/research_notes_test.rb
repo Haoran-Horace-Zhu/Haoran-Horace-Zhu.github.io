@@ -137,23 +137,4 @@ class ResearchNotesTest < Minitest::Test
     assert_includes page, 'Notes and results <span class="research-notes__status">(not intended for publication)</span>'
     assert_includes page, '--group_by none --query @*[entry_kind=note]'
   end
-
-  def test_manuscripts_section_follows_preprints_and_precedes_notes
-    page = File.read(File.expand_path('../_pages/research.md', __dir__))
-    section = page[/<section id="manuscripts-in-preparation".*?<\/section>/m]
-    refute_nil section
-    assert_operator page.index('id="preprints"'), :<, page.index('id="manuscripts-in-preparation"')
-    assert_operator page.index('id="manuscripts-in-preparation"'), :<, page.index('id="notes"')
-    assert_includes section, '<h2 id="manuscripts-in-preparation-heading">Manuscripts in preparation</h2>'
-    assert_includes section, '--group_by none --query @*[entry_kind=manuscript]'
-    refute_match(/Coming soon|No manuscripts|<button|<summary/, section)
-  end
-
-  def test_manuscripts_section_has_matching_top_and_bottom_dividers
-    css = File.read(File.expand_path('../assets/css/research-bibliography.css', __dir__))
-    section = css[/\.research-manuscripts \{(.*?)\}/m, 1]
-    refute_nil section
-    assert_includes section, 'border-bottom: 1px solid var(--global-divider-color);'
-    assert_includes section, 'border-top: 1px solid var(--global-divider-color);'
-  end
 end

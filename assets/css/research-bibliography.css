@@ -140,21 +140,8 @@ details[open] > summary .research-theme__toggle::after {
   margin: 0;
 }
 
-.research-manuscripts,
 .research-notes {
   margin-bottom: 2.2rem;
-}
-
-.research-manuscripts {
-  border-bottom: 1px solid var(--global-divider-color);
-  border-top: 1px solid var(--global-divider-color);
-}
-
-.research-manuscripts > .research-bibliography__heading {
-  align-items: center;
-  margin-bottom: 0;
-  min-height: 4.4rem;
-  padding: 0.9rem 0;
 }
 
 .research-notes__status {

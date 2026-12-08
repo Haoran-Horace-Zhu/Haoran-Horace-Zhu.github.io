@@ -77,15 +77,6 @@ preprints_visible: false # Set to false to close the expandable list.
   </div>
 {% endif %}
 
-<section id="manuscripts-in-preparation" class="research-manuscripts" aria-labelledby="manuscripts-in-preparation-heading">
-  <header class="research-bibliography__heading">
-    <h2 id="manuscripts-in-preparation-heading">Manuscripts in preparation</h2>
-  </header>
-  <div class="research-bibliography__list">
-    {% bibliography --template bib_research --group_by none --query @*[entry_kind=manuscript] %}
-  </div>
-</section>
-
 <section id="notes" class="research-notes" aria-labelledby="notes-heading">
   <header class="research-bibliography__heading">
     <h2 id="notes-heading">Notes and results <span class="research-notes__status">(not intended for publication)</span></h2>
