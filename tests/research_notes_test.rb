@@ -190,4 +190,30 @@ class ResearchNotesTest < Minitest::Test
     assert selected.all? { |entry| entry[:entry_kind].to_s == 'preprint' }
     assert selected.none? { |entry| entry[:arxiv] }
   end
+
+  def test_manuscripts_section_follows_preprints_and_precedes_notes
+    page = File.read(File.expand_path('../_pages/research.md', __dir__))
+    section = page[/<section id="manuscripts-in-preparation".*?<\/section>/m]
+    refute_nil section
+    assert_includes section, 'id="manuscripts-in-preparation-heading">Manuscripts in preparation</h2>'
+    assert_includes section, '--group_by none --query @*[entry_kind=manuscript]'
+    assert_operator page.index('id="preprints"'), :<, page.index('id="manuscripts-in-preparation"')
+    assert_operator page.index('id="manuscripts-in-preparation"'), :<, page.index('id="notes"')
+  end
+
+  def test_manuscripts_heading_is_flush_left_with_top_and_bottom_rules
+    css = File.read(File.expand_path('../assets/css/research-bibliography.css', __dir__))
+    section = css[/\.research-manuscripts\s*\{([^}]+)\}/m, 1]
+    assert_includes section, 'border-top: 1px solid var(--global-divider-color);'
+    assert_includes section, 'border-bottom: 1px solid var(--global-divider-color);'
+    assert_includes section, 'margin: 0 0 2.2rem;'
+    heading = css[/\.research-manuscripts > \.research-bibliography__heading\s*\{([^}]+)\}/m, 1]
+    assert_includes heading, 'display: block;'
+    assert_includes heading, 'padding: 0.9rem 0;'
+    assert_includes heading, 'text-align: left;'
+    title = css[/\.research-manuscripts > \.research-bibliography__heading h2\s*\{([^}]+)\}/m, 1]
+    assert_includes title, 'margin: 0;'
+    assert_includes title, 'padding: 0;'
+    assert_includes title, 'text-align: left;'
+  end
 end

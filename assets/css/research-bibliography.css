@@ -144,6 +144,26 @@ details[open] > summary .research-theme__toggle::after {
   margin-bottom: 2.2rem;
 }
 
+.research-manuscripts {
+  border-bottom: 1px solid var(--global-divider-color);
+  border-top: 1px solid var(--global-divider-color);
+  margin: 0 0 2.2rem;
+  text-align: left;
+}
+
+.research-manuscripts > .research-bibliography__heading {
+  display: block;
+  margin: 0;
+  padding: 0.9rem 0;
+  text-align: left;
+}
+
+.research-manuscripts > .research-bibliography__heading h2 {
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
 .research-notes__status {
   color: var(--global-text-color-light);
   display: inline-block;
