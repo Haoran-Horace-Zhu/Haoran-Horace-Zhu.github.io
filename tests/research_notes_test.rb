@@ -131,6 +131,36 @@ class ResearchNotesTest < Minitest::Test
     assert_includes html, 'data-bib-panel="bibtex-ExampleNote"'
   end
 
+  def test_researchgate_link_is_separate_from_the_hosted_pdf
+    url = 'https://www.researchgate.net/publication/417809742_Random_walks_versus_the_interchange_process'
+    html = render(@entry.merge('entry_kind' => 'preprint', 'pdf' => 'example-paper.pdf', 'website' => url))
+    assert_includes html, 'href="/assets/pdf/example-paper.pdf">PDF</a>'
+    assert_includes html, "href=\"#{url}\">Link</a>"
+    refute_includes html, "href=\"#{url}\">PDF</a>"
+    assert_operator html.index('>PDF</a>'), :<, html.index('>Link</a>')
+  end
+
+  def test_other_website_links_keep_their_existing_label
+    html = render(@entry.merge('website' => 'https://example.org/paper'))
+    assert_includes html, 'href="https://example.org/paper">Website</a>'
+  end
+
+  def test_public_preprints_use_local_pdfs_and_keep_their_researchgate_records
+    root = File.expand_path('..', __dir__)
+    source = File.read(File.join(root, '_bibliography/papers.bib')).sub(/\A---\s*\r?\n.*?^---\s*\r?\n/m, '')
+    bibliography = BibTeX.parse(source)
+    {
+      'Zhu2026RandomWalksInterchange' => ['zhu-random-walks-versus-interchange-process.pdf', '417809742'],
+      'Zhu2026InterchangeIndependentWalks' => ['zhu-interchange-process-versus-independent-random-walks.pdf', '417764481']
+    }.each do |key, (filename, record)|
+      entry = bibliography[key.to_sym]
+      assert_equal filename, entry[:pdf].to_s
+      assert_equal entry[:url].to_s, entry[:website].to_s
+      assert_includes entry[:website].to_s, "researchgate.net/publication/#{record}_"
+      assert_equal '%PDF-', File.binread(File.join(root, 'assets/pdf', filename), 5)
+    end
+  end
+
   def test_notes_section_has_its_own_query_and_follows_preprints
     page = File.read(File.expand_path('../_pages/research.md', __dir__))
     assert_operator page.index('id="preprints"'), :<, page.index('id="notes"')
