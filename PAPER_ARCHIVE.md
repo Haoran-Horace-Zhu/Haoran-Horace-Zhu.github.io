@@ -1,5 +1,7 @@
 # Personal paper archive
 
+**11 December 2026:** *Diagonal trace identities for bosonic and fermionic matrices* now uses its final journal DOI. At the author's request, its Research title is no longer a link, and its hosted PDF copies and standalone archive record have been removed. Other archived papers remain unchanged. The historical setup below describes the archive before this removal.
+
 This archive gives approved, self-hosted papers permanent landing pages, bibliographic metadata and versioned files. It preserves the presentation of the homepage and Research listing, paper buttons, CV, navigation and search menu. A Research title links to its archive only when explicitly opted in; currently this applies only to *Diagonal trace identities for bosonic and fermionic matrices*. It is not an arXiv mirror or a claim that a paper has been peer reviewed.
 
 ## Public addresses

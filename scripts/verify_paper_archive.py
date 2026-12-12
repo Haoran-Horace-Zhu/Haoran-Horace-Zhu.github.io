@@ -75,6 +75,13 @@ AD_RESEARCHGATE_URL = (
 )
 AD_REMOVAL_FILES = frozenset(("index.html", "v1.html", "v1.pdf", "v1.bib", "record.json"))
 
+# The author replaced this hosted manuscript with its final journal DOI.
+DIAGONAL_REMOVAL_PATH = "papers/diagonal-trace-identities/"
+DIAGONAL_REMOVAL_ASSET = "assets/pdf/zhu-diagonal-trace-identities-2026.pdf"
+DIAGONAL_REMOVAL_SHA = "24522f7e5365e6a1cf8bc91050c46a3aaf59cb1fbde2daf1adece0a770a3a188"
+DIAGONAL_REMOVAL_KEY = "Zhu2026DiagonalTrace"
+DIAGONAL_REMOVAL_DOI = "https://doi.org/10.1134/S0040577926120093"
+
 # The author approved replacing only the current Oliveira copy, without a new
 # archive version. Pin both public PDFs and the complete abstract change.
 OLIVEIRA_PATH = "papers/symmetric-exclusion-independent-random-walks/"
@@ -585,6 +592,48 @@ class Verifier:
         except (OSError, UnicodeError, ValueError, KeyError, TypeError, IndexError):
             return set()
 
+    def diagonal_archive_removal(self) -> set[str]:
+        """Permit only the pinned Diagonal removal and its DOI replacement."""
+        if self.baseline is None:
+            return set()
+        old_dir = self.baseline / DIAGONAL_REMOVAL_PATH
+        new_dir = self.site / DIAGONAL_REMOVAL_PATH
+        if old_dir.is_symlink() or new_dir.exists() or new_dir.is_symlink():
+            return set()
+        try:
+            old_files = list(old_dir.iterdir())
+            if ({path.name for path in old_files} != AD_REMOVAL_FILES
+                    or any(not path.is_file() or path.is_symlink() for path in old_files)
+                    or sha256(old_dir / "v1.pdf") != DIAGONAL_REMOVAL_SHA):
+                return set()
+            record = json.loads((old_dir / "record.json").read_text(encoding="utf-8"))
+            if record["schema_version"] != 1 or len(record["versions"]) != 1:
+                return set()
+            for entry in (record["paper"], record["versions"][0]):
+                if (entry["bib_key"] != DIAGONAL_REMOVAL_KEY
+                        or entry["title"] != "Diagonal trace identities for bosonic and fermionic matrices"
+                        or entry["authors"] != ["Haoran Zhu"] or entry["version_id"] != "v1"
+                        or entry["sha256"] != DIAGONAL_REMOVAL_SHA):
+                    return set()
+            research = self.page(self.site / "research/index.html")
+            entries = [entry for entry in research.bib_entries if entry.get("data-paper-key") == DIAGONAL_REMOVAL_KEY]
+            links = [link for link in research.anchors if link["bib_key"] == DIAGONAL_REMOVAL_KEY]
+            doi = [link for link in links if link["text"] == "DOI"]
+            if (len(entries) != 1 or len(doi) != 1 or doi[0]["hidden"]
+                    or doi[0]["attrs"].get("href") != DIAGONAL_REMOVAL_DOI
+                    or any(link["text"] == "PDF" or DIAGONAL_REMOVAL_PATH in (link["attrs"].get("href") or "") for link in links)):
+                return set()
+            removals = {DIAGONAL_REMOVAL_PATH + name for name in AD_REMOVAL_FILES}
+            old_asset = self.baseline / DIAGONAL_REMOVAL_ASSET
+            if old_asset.exists():
+                new_asset = self.site / DIAGONAL_REMOVAL_ASSET
+                if old_asset.is_symlink() or sha256(old_asset) != DIAGONAL_REMOVAL_SHA or new_asset.exists() or new_asset.is_symlink():
+                    return set()
+                removals.add(DIAGONAL_REMOVAL_ASSET)
+            return removals
+        except (OSError, UnicodeError, ValueError, KeyError, TypeError, IndexError):
+            return set()
+
     def compare_baseline(self) -> None:
         if self.baseline is None:
             return
@@ -595,7 +644,7 @@ class Verifier:
             self.error("baseline", "must be a different directory from the candidate site")
             return
         initial_ad, approved_removals = self.initial_ad_correction()
-        archive_removals = self.ad_archive_removal()
+        archive_removals = self.ad_archive_removal() | self.diagonal_archive_removal()
         self.approved_archive_removals = sorted(archive_removals)
         approved_removals |= archive_removals
         ad_disclosure = self.ad_disclosure_correction()

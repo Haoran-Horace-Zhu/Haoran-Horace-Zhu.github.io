@@ -419,6 +419,74 @@ class ArchiveFixture(unittest.TestCase):
         self.replace("index.html", "<h1>Home</h1>", "<h1>Changed home</h1>")
         self.assert_failure(self.run_verifier(baseline), "existing rendered body")
 
+    def diagonal_removal_fixture(self):
+        pdf = PDF + b"approved Diagonal removal copy"
+        override = patch.object(verify, "DIAGONAL_REMOVAL_SHA", hashlib.sha256(pdf).hexdigest())
+        override.start()
+        self.addCleanup(override.stop)
+        folder = verify.DIAGONAL_REMOVAL_PATH
+        entry = {
+            "bib_key": verify.DIAGONAL_REMOVAL_KEY,
+            "title": "Diagonal trace identities for bosonic and fermionic matrices",
+            "authors": ["Haoran Zhu"], "version_id": "v1", "sha256": verify.DIAGONAL_REMOVAL_SHA,
+        }
+        self.write(folder + "record.json", json.dumps({"schema_version": 1, "paper": entry, "versions": [entry]}))
+        self.write(folder + "v1.pdf", pdf)
+        self.write(folder + "v1.bib", "@article{Zhu2026DiagonalTrace}\n")
+        self.write(folder + "index.html", document("<h1>Diagonal trace identities</h1>"))
+        self.write(folder + "v1.html", document("<h1>Diagonal trace identities</h1>"))
+        self.write(verify.DIAGONAL_REMOVAL_ASSET, pdf)
+        self.write("research/index.html", document(
+            '<h1 id="research">Research</h1><article class="bib-entry" data-paper-key="'
+            + verify.DIAGONAL_REMOVAL_KEY + '"><h3>' + entry["title"]
+            + '</h3><a href="' + verify.DIAGONAL_REMOVAL_DOI + '">DOI</a></article>'
+        ))
+        baseline = self.baseline(with_archive=True)
+        shutil.rmtree(self.site / folder)
+        (self.site / verify.DIAGONAL_REMOVAL_ASSET).unlink()
+        return baseline
+
+    def test_diagonal_removal_is_exact_and_retains_other_papers(self):
+        baseline = self.diagonal_removal_fixture()
+        expected = {verify.DIAGONAL_REMOVAL_PATH + name for name in verify.AD_REMOVAL_FILES}
+        expected.add(verify.DIAGONAL_REMOVAL_ASSET)
+        for immutable_only in (False, True):
+            report = self.run_verifier(baseline, immutable_only=immutable_only)
+            self.assertTrue(report["ok"], report)
+            self.assertEqual(report["approved_archive_removals"], sorted(expected))
+            self.assertIn("papers/theorem/v1.html", report["paper_pages_checked"])
+
+    def test_diagonal_removal_rejects_unknown_copy(self):
+        baseline = self.diagonal_removal_fixture()
+        (baseline / verify.DIAGONAL_REMOVAL_PATH / "v1.pdf").write_bytes(PDF + b"different copy")
+        self.assert_failure(self.run_verifier(baseline, immutable_only=True), "existing public route/asset is missing")
+
+    def test_diagonal_removal_requires_the_correct_doi_and_no_pdf(self):
+        baseline = self.diagonal_removal_fixture()
+        path = self.site / "research/index.html"
+        original = path.read_text()
+        for altered in (
+            original.replace(verify.DIAGONAL_REMOVAL_DOI, "https://doi.org/10.0000/wrong"),
+            original.replace('>DOI</a>', '>PDF</a>'),
+            original.replace('<a href=', '<a hidden href='),
+        ):
+            path.write_text(altered)
+            self.assert_failure(self.run_verifier(baseline, immutable_only=True), "existing public route/asset is missing")
+
+    def test_diagonal_removal_rejects_extra_or_retained_files(self):
+        baseline = self.diagonal_removal_fixture()
+        extra = baseline / verify.DIAGONAL_REMOVAL_PATH / "v2.pdf"
+        extra.write_bytes(PDF)
+        self.assert_failure(self.run_verifier(baseline, immutable_only=True), "existing public route/asset is missing")
+        extra.unlink()
+        self.write(verify.DIAGONAL_REMOVAL_PATH + "v1.pdf", PDF)
+        self.assert_failure(self.run_verifier(baseline, immutable_only=True), "existing public route/asset is missing")
+
+    def test_diagonal_removal_does_not_allow_unrelated_changes(self):
+        baseline = self.diagonal_removal_fixture()
+        self.write("papers/theorem/v1.bib", BIB + "unrelated change")
+        self.assert_failure(self.run_verifier(baseline, immutable_only=True), "existing asset bytes changed")
+
     def ad_removal_fixture(self):
         """Keep Research unchanged while removing only the approved hosted copy."""
         pdf = PDF + b"approved AD removal copy"
