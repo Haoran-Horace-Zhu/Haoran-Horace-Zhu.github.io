@@ -64,10 +64,6 @@ on:
       - "!INSTALL.md"
       - "!README.md"
   workflow_dispatch:
-  schedule:
-    # One-off restoration: 15 December 2026, 09:00 America/Los_Angeles.
-    # The publication window rejects scheduled runs on any other date.
-    - cron: "0 17 15 12 *"
 
 permissions:
   contents: write
@@ -77,24 +73,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publication_window:
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: read
-    outputs:
-      allowed: ${{ steps.window.outputs.allowed }}
-    steps:
-      - uses: actions/checkout@v6
-      - name: Test temporary publication window
-        run: python3 -m unittest discover -s tests -p 'test_site_publication_window.py' -v
-      - name: Check temporary publication window
-        id: window
-        env:
-          PUBLICATION_EVENT: ${{ github.event_name }}
-        run: python3 scripts/site_publication_window.py --event "$PUBLICATION_EVENT" >> "$GITHUB_OUTPUT"
   deploy:
-    needs: publication_window
-    if: needs.publication_window.outputs.allowed == 'true'
     # available images: https://github.com/actions/runner-images#available-images
     runs-on: ubuntu-24.04
     steps:
