@@ -327,7 +327,8 @@ details[open] > summary .research-theme__toggle::after {
   transform: rotate(225deg);
 }
 
-.research-preprints[open] > .research-bibliography__list {
+.research-preprints[open] > .research-bibliography__list,
+section.research-preprints > .research-bibliography__list {
   padding-bottom: 0.7rem;
 }
 

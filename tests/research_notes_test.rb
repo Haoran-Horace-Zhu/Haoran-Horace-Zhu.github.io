@@ -1,6 +1,7 @@
 require 'minitest/autorun'
 require 'liquid'
 require 'yaml'
+require 'bibtex'
 require_relative '../_plugins/hide-custom-bibtex'
 
 module ResearchNotesTestFilters
@@ -136,5 +137,27 @@ class ResearchNotesTest < Minitest::Test
     assert_operator page.index('id="notes"'), :<, page.index('id="thesis"')
     assert_includes page, 'Notes and results <span class="research-notes__status">(not intended for publication)</span>'
     assert_includes page, '--group_by none --query @*[entry_kind=note]'
+  end
+
+  def test_preprints_are_visible_without_expanding_a_control
+    page = File.read(File.expand_path('../_pages/research.md', __dir__))
+    front_matter = YAML.safe_load(page.split(/^---\s*$/)[1])
+    assert_equal true, front_matter['preprints_visible']
+    section = page[/<section id="preprints".*?<\/section>/m]
+    refute_nil section
+    assert_includes section, 'aria-labelledby="preprints-heading"'
+    assert_includes section, '<h2 id="preprints-heading"'
+    refute_match(/<details\b|<summary\b/, section)
+  end
+
+  def test_preprints_query_selects_only_the_three_approved_manuscripts
+    page = File.read(File.expand_path('../_pages/research.md', __dir__))
+    section = page[/<section id="preprints".*?<\/section>/m]
+    query = section[/--query (\S+)/, 1]
+    source = File.read(File.expand_path('../_bibliography/papers.bib', __dir__)).sub(/\A---\s*\r?\n.*?^---\s*\r?\n/m, '')
+    selected = BibTeX.parse(source).query(query)
+    assert_equal %w[Zhu2026RandomWalksInterchange Zhu2026InterchangeIndependentWalks Zhu2026SymmetricExclusion], selected.map(&:key)
+    assert selected.all? { |entry| entry[:entry_kind].to_s == 'preprint' }
+    assert selected.none? { |entry| entry[:arxiv] }
   end
 end

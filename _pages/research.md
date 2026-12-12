@@ -6,7 +6,7 @@ description: Publications and preprints in combinatorics, probability, algebra, 
 hide_description: true
 nav: true
 nav_order: 2
-preprints_visible: false # Set to false to close the expandable list.
+preprints_visible: true # Set to false to hide the list.
 ---
 
 <section class="research-overview" aria-label="Research interests">
@@ -61,14 +61,15 @@ preprints_visible: false # Set to false to close the expandable list.
 </section>
 
 {% if page.preprints_visible %}
-  <details id="preprints" class="research-preprints">
-    <summary class="research-preprints__header">
-      <h2 class="research-preprints__label">Preprints</h2>
-    </summary>
+  <section id="preprints" class="research-preprints" aria-labelledby="preprints-heading">
+    <header class="research-preprints__header">
+      <h2 id="preprints-heading" class="research-preprints__label">Preprints</h2>
+    </header>
     <div class="research-bibliography__list">
-      {% bibliography --template bib_research --group_by none --query @*[entry_kind=preprint] %}
+      {% comment %}Only these three manuscripts are currently shown. Other preprints remain in papers.bib.{% endcomment %}
+      {% bibliography --template bib_research --group_by none --query @*[key=Zhu2026RandomWalksInterchange||key=Zhu2026InterchangeIndependentWalks||key=Zhu2026SymmetricExclusion] %}
     </div>
-  </details>
+  </section>
 {% else %}
   <div id="preprints" class="research-preprints">
     <div class="research-preprints__header">
