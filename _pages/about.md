@@ -28,7 +28,7 @@ selected_papers: true
 selected_hide_authors:
   - Zhu2026Larsson
 social: true
-journal_statement_visible: false
+journal_statement_visible: true
 ---
 
 I am a PhD student in Mathematics at Nanyang Technological University, working under the supervision of [Professor Gary Greaves](https://grwgrvs.github.io/). My research lies at the interface of combinatorics, probability, and mathematical physics.
