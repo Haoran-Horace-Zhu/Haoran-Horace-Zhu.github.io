@@ -216,4 +216,21 @@ class ResearchNotesTest < Minitest::Test
     assert_includes title, 'padding: 0;'
     assert_includes title, 'text-align: left;'
   end
+
+  def test_infinite_cycles_is_a_manuscript_with_its_own_hosted_pdf
+    root = File.expand_path('..', __dir__)
+    source = File.read(File.join(root, '_bibliography/papers.bib')).sub(/\A---\s*\r?\n.*?^---\s*\r?\n/m, '')
+    bibliography = BibTeX.parse(source)
+    entry = bibliography.query('@*[entry_kind=manuscript]').find { |item| item.key == 'Zhu2026InfiniteCycles' }
+    refute_nil entry
+    assert_equal 'unpublished', entry.type.to_s
+    assert_equal 'Manuscript in preparation', entry[:note].to_s
+    assert_equal 'Revision in progress', entry[:additional_info].to_s
+    assert_equal 'zhu-infinite-cycles-interchange-process.pdf', entry[:pdf].to_s
+    assert_equal '%PDF-', File.binread(File.join(root, 'assets/pdf', entry[:pdf].to_s), 5)
+    refute entry[:selected]
+    refute entry[:arxiv]
+    refute entry[:doi]
+    refute entry[:journal]
+  end
 end

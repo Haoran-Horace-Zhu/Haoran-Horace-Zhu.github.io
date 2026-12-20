@@ -15,6 +15,8 @@
     <p class="bib-entry__venue"><em>{{ entry.school }}</em>, {{ entry.year }}</p>
   {% elsif entry.entry_kind == 'note' %}
     {% if entry.year %}<p class="bib-entry__venue">{{ entry.year }}</p>{% endif %}
+  {% elsif entry.entry_kind == 'manuscript' and entry.additional_info %}
+    <p class="bib-entry__venue">{{ entry.additional_info | escape }}</p>
   {% endif %}
   <div class="bib-entry__actions">
     {% if entry.abstract %}<button type="button" hidden data-bib-panel="abstract-{{ entry.key }}" aria-controls="abstract-{{ entry.key }}" aria-expanded="false">Abstract</button>{% endif %}
