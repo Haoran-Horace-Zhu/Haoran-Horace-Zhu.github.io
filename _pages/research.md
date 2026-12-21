@@ -53,7 +53,6 @@ preprints_visible: true # Set to false to hide the list.
 <section id="publications" aria-labelledby="publications-heading">
   <header class="research-bibliography__heading">
     <h2 id="publications-heading">Publications</h2>
-    <span class="research-bibliography__note">Published and forthcoming</span>
   </header>
   <div class="research-bibliography__list">
     {% bibliography --template bib_research --query @*[entry_kind=publication] %}
