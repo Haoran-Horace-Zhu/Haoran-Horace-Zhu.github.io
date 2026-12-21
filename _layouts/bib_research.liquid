@@ -9,7 +9,7 @@
   {% if entry.coauthors %}
     <p class="bib-entry__coauthors">{% if entry.entry_kind == 'publication' or entry.entry_kind == 'note' %}with{% else %}With{% endif %} {{ entry.coauthors | markdownify | remove: '<p>' | remove: '</p>' }}</p>
   {% endif %}
-  {% if entry.entry_kind == 'publication' %}
+  {% if entry.entry_kind == 'publication' and entry.journal %}
     <p class="bib-entry__venue"><em>{{ entry.journal | remove: ' (to appear)' }}</em>{% if entry.journal contains '(to appear)' %} <span>(to appear)</span>{% endif %}{% if entry.volume %} <span>{{ entry.volume }}</span>{% endif %}{% if entry.pages %}, {{ entry.pages | replace: '--', '–' }}{% endif %}{% if entry.note %}. {{ entry.note }}{% endif %}</p>
   {% elsif entry.entry_kind == 'thesis' %}
     <p class="bib-entry__venue"><em>{{ entry.school }}</em>, {{ entry.year }}</p>
