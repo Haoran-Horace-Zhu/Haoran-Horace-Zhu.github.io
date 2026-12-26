@@ -40,10 +40,10 @@ class ResearchNotesTest < Minitest::Test
     )
   end
 
-  def test_coauthor_prefix_is_lowercase_for_publications_and_notes_only
-    %w[publication note preprint thesis].each do |kind|
+  def test_coauthor_prefix_by_entry_kind
+    %w[publication note manuscript preprint thesis].each do |kind|
       entry = @entry.merge('entry_kind' => kind, 'coauthors' => 'Gary Greaves')
-      prefix = %w[publication note].include?(kind) ? 'with' : 'With'
+      prefix = %w[publication note manuscript].include?(kind) ? 'with' : 'With'
       assert_includes render(entry), %Q{<p class="bib-entry__coauthors">#{prefix} Gary Greaves</p>}
     end
   end
