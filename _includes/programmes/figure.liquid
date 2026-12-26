@@ -1,0 +1,7 @@
+<figure class="programme-plate plate-{{ include.topic.plate }}">
+  <svg class="programme-art" data-plate="{{ include.topic.plate }}" viewBox="0 0 344 232" preserveAspectRatio="xMidYMid meet" role="img" aria-label="{{ include.topic.alt | default: include.topic.caption | escape }}">
+    {% capture asset %}programmes/plates/{{ include.topic.plate }}.svg{% endcapture %}
+    {% include {{ asset }} %}
+  </svg>
+  {% unless include.gallery %}<figcaption>{{ include.topic.caption | escape }}</figcaption>{% endunless %}
+</figure>

@@ -1,0 +1,2 @@
+{% capture q %}@*[key={{ include.key }}]{% endcapture %}
+{% bibliography --template bib_programme --group_by none --query {{ q }} %}

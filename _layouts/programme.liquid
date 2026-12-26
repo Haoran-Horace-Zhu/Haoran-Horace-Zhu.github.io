@@ -1,0 +1,29 @@
+---
+layout: default
+---
+<link rel="stylesheet" href="{{ '/assets/css/research-bibliography.css' | relative_url | bust_file_cache }}">
+<link rel="stylesheet" href="{{ '/assets/css/programmes.css' | relative_url | bust_file_cache }}">
+<div class="post programmes{% if page.plate %} detail-{{ page.plate }}{% endif %}{% if page.collection == 'projects' %} programme-detail{% endif %}">
+  <header class="post-header">
+    {% if page.collection == 'projects' %}
+      <a class="programme-back" href="{{ '/projects/' | relative_url }}#{{ page.slug }}">Research programmes</a>
+    {% endif %}
+    <div class="programme-head">
+      <h1 class="post-title">{{ page.heading | default: page.title }}</h1>
+    </div>
+  </header>
+  <div class="research-bibliography">
+    {% if page.collection == 'projects' %}
+      <article class="programme-body">
+        {{ content }}
+      </article>
+      {% if page.papers %}
+        {% include programmes/papers.liquid %}
+      {% endif %}
+    {% else %}
+      {{ content }}
+    {% endif %}
+  </div>
+</div>
+{% if page.papers %}<script src="{{ '/assets/js/research-bibliography.js' | relative_url | bust_file_cache }}"></script>{% endif %}
+<script src="{{ '/assets/js/programme-figures.js' | relative_url | bust_file_cache }}"></script>

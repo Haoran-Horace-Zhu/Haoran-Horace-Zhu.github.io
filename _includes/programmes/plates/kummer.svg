@@ -1,0 +1,23 @@
+<circle cx="172" cy="116" r="98" fill="none" stroke="var(--dim)" stroke-width="1.5"/><line x1="172" y1="18" x2="221" y2="200.87" stroke="var(--teal)" stroke-width="1.35" opacity=".76"/>
+<line x1="221" y1="31.13" x2="172" y2="214" stroke="var(--blue)" stroke-width="1.35" opacity=".76"/>
+<line x1="256.87" y1="67" x2="123" y2="200.87" stroke="var(--teal)" stroke-width="1.35" opacity=".76"/>
+<line x1="270" y1="116" x2="87.13" y2="165" stroke="var(--blue)" stroke-width="1.35" opacity=".76"/>
+<line x1="256.87" y1="165" x2="74" y2="116" stroke="var(--teal)" stroke-width="1.35" opacity=".76"/>
+<line x1="221" y1="200.87" x2="87.13" y2="67" stroke="var(--blue)" stroke-width="1.35" opacity=".76"/>
+<line x1="172" y1="214" x2="123" y2="31.13" stroke="var(--teal)" stroke-width="1.35" opacity=".76"/>
+<line x1="123" y1="200.87" x2="172" y2="18" stroke="var(--blue)" stroke-width="1.35" opacity=".76"/>
+<line x1="87.13" y1="165" x2="221" y2="31.13" stroke="var(--teal)" stroke-width="1.35" opacity=".76"/>
+<line x1="74" y1="116" x2="256.87" y2="67" stroke="var(--blue)" stroke-width="1.35" opacity=".76"/>
+<line x1="87.13" y1="67" x2="270" y2="116" stroke="var(--teal)" stroke-width="1.35" opacity=".76"/>
+<line x1="123" y1="31.13" x2="256.87" y2="165" stroke="var(--blue)" stroke-width="1.35" opacity=".76"/><circle cx="172" cy="18" r="4.9" fill="var(--teal)" data-root=""/>
+<circle cx="221" cy="31.13" r="4.9" fill="var(--blue)" data-root=""/>
+<circle cx="256.87" cy="67" r="4.9" fill="var(--teal)" data-root=""/>
+<circle cx="270" cy="116" r="4.9" fill="var(--blue)" data-root=""/>
+<circle cx="256.87" cy="165" r="4.9" fill="var(--teal)" data-root=""/>
+<circle cx="221" cy="200.87" r="4.9" fill="var(--blue)" data-root=""/>
+<circle cx="172" cy="214" r="4.9" fill="var(--teal)" data-root=""/>
+<circle cx="123" cy="200.87" r="4.9" fill="var(--blue)" data-root=""/>
+<circle cx="87.13" cy="165" r="4.9" fill="var(--teal)" data-root=""/>
+<circle cx="74" cy="116" r="4.9" fill="var(--blue)" data-root=""/>
+<circle cx="87.13" cy="67" r="4.9" fill="var(--teal)" data-root=""/>
+<circle cx="123" cy="31.13" r="4.9" fill="var(--blue)" data-root=""/><line x1="172" y1="18" x2="221" y2="200.87" stroke="var(--warm)" stroke-width="2.6" data-chord=""/><circle cx="172" cy="18" r="7" fill="var(--warm)" data-orbit=""/><circle cx="172" cy="116" r="2.6" fill="var(--ink)" />

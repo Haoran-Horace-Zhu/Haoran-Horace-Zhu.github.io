@@ -1,0 +1,6 @@
+{%- for key in page.papers -%}
+  {%- if key == include.key -%}
+    <a class="paper-ref" id="cite-{{ key }}" href="#{{ key }}" aria-label="Paper {{ forloop.index }}">[{{ forloop.index }}]</a>
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}

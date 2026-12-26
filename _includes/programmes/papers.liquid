@@ -1,0 +1,13 @@
+<section class="related-papers" id="papers">
+  <h2>{{ page.papers_heading | default: 'Papers and manuscripts' | escape }}</h2>
+    {% for key in page.papers %}
+      {% if page.numbered_papers %}
+        <div class="paper-row">
+          <a class="paper-index" href="#cite-{{ key }}" aria-label="Return to citation {{ forloop.index }}">[{{ forloop.index }}]</a>
+          {% include programmes/paper.liquid key=key %}
+        </div>
+      {% else %}
+        {% include programmes/paper.liquid key=key %}
+      {% endif %}
+    {% endfor %}
+</section>
