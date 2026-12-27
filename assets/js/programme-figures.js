@@ -182,7 +182,7 @@
   function playback(advance=false) {
     const visible = [...scenes.values()].filter(s=>s.ratio>0);
 
-    if (preferred?.ratio === 0) preferred = null;
+    if (preferred && preferred.ratio === 0) preferred = null;
     const full = visible.filter(s=>s.ratio>=.7);
     const candidates = full.length ? full : visible.sort((a,b)=>b.ratio-a.ratio);
     const i = candidates.indexOf(active);
