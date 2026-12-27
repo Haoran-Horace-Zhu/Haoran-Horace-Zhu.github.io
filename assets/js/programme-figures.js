@@ -14,6 +14,96 @@
   const lerp = (a,b,u) => a+(b-a)*u;
   const ease = t => (1-Math.cos(Math.PI*Math.max(0,Math.min(1,t)))) / 2;
   const animations = {
+    interchange(svg) {
+      const sites = positions(list(svg, 'site'));
+      const tokens = list(svg, 'label');
+      const line = svg.querySelector('[data-active-edge]');
+      // A fixed sequence of legal swaps makes the tagged particle easy to follow.
+      const moves = [[0,1],[2,7],[1,6],[6,8],[0,4],[8,3],[3,4],[5,7],[4,9],[9,7],[0,1],[7,5],[5,0]];
+      let previous = 0;
+      function translate(el, [x,y]) { set(el, 'transform','translate('+x+' '+y+')'); }
+      return time => {
+        const t = time / 1.95;
+        const step = Math.floor(t);
+        if (step !== previous) {
+          const [i,j] = moves[previous % moves.length];
+          [tokens[i],tokens[j]] = [tokens[j],tokens[i]];
+          translate(tokens[i],sites[i]);
+          translate(tokens[j],sites[j]);
+          previous = step;
+        }
+        const [i,j] = moves[step % moves.length];
+        const a = sites[i], b = sites[j];
+        const dx = b[0]-a[0], dy = b[1]-a[1];
+        const u = ease((t-step-.2)*1.8);
+        const lift = 18 * Math.sin(Math.PI*u)/Math.hypot(dx,dy);
+        connect(line,a,b);
+        set(line,'opacity', 1-u*.85);
+        translate(tokens[i],[lerp(a[0],b[0],u)-dy*lift,lerp(a[1],b[1],u)+dx*lift]);
+        translate(tokens[j],[lerp(b[0],a[0],u)+dy*lift,lerp(b[1],a[1],u)-dx*lift]);
+      };
+    },
+    icosahedron(svg) {
+      const dots = list(svg,'vertex');
+      const vertices = dots.map(pt=>pt.dataset.vertex.split(',').map(Number));
+      const edges = list(svg,'edge').map(el=>[el,...el.dataset.edge.split(',').map(Number)]);
+      const axes = list(svg,'axis');
+      const project = ([x,y], r=45) => [172+x*r,116+y*r];
+      return time => {
+        const angle = .27+time*.21, tilt = .24+.28*Math.sin(time*.32);
+        const sa = Math.sin(angle), ca = Math.cos(angle);
+        const sb = Math.sin(tilt), cb = Math.cos(tilt);
+        const points = vertices.map(([x,y,z])=>{
+          const depth = z*ca-x*sa;
+          return [x*ca+z*sa,y*cb+depth*sb,depth*cb-y*sb];
+        });
+        edges.forEach(([edge,i,j])=>{
+          connect(edge,project(points[i]),project(points[j]));
+          set(edge,'opacity',.58+.1*(points[i][2]+points[j][2]));
+        });
+        axes.forEach((axis,i)=>connect(axis,project(points[i],58),project(points[i+6],58)));
+        dots.forEach((dot,i)=>{
+          place(dot,...project(points[i]));
+          set(dot,'r',4.6+.82*points[i][2]);
+        });
+      };
+    },
+    onsager(svg) {
+      const faces = list(svg,'face');
+      const symbols = list(svg,'symbol');
+      const tilde = svg.querySelector('[data-tilde]');
+      const mark = svg.querySelector('[data-place]');
+      const signs = list(svg,'sign');
+      // Traverse adjacent transpositions around each hexagon, changing
+      // the imaginary family only at the common W−, H, W+ ordering.
+      const route = faces.flatMap((face,side)=>{
+        const vertices = list(face,'order').map(node=>{
+          const {e:x,f:y} = node.transform.baseVal.getItem(0).matrix;
+          return {x,y,side,order:node.dataset.order};
+        });
+        return [...vertices, vertices[0]];
+      });
+      return time => {
+        const step = time / 1.4;
+        const i = Math.floor(step)%route.length;
+        const a = route[i], b = route[(i+1)%route.length];
+        const u = ease((step%1-.14)/.64);
+        set(mark,'transform','translate('+lerp(a.x,b.x,u)+' '+lerp(a.y,b.y,u)+')');
+        const side = lerp(a.side,b.side,u);
+        set(tilde,'opacity',side);
+        signs.forEach((sign,k)=>{
+          const moving = a.order[k] === b.order[k+1];
+          set(sign,'opacity',moving ? 1-Math.sin(Math.PI*u) : 1);
+        });
+        faces.forEach((g,k)=>set(g,'opacity',1-.38*Math.abs(side-k)));
+        symbols.forEach((label,k)=>{
+          const l = a.order.indexOf(k), r = b.order.indexOf(k);
+          const x = 84+88*lerp(l,r,u);
+          const y = 210+(l-r)*17*Math.sin(Math.PI*u);
+          set(label,'transform','translate('+x+' '+y+')');
+        });
+      };
+    },
     jackson(svg) {
       const line = svg.querySelector('[data-secant]');
       const dot = svg.querySelector('[data-moving]');
@@ -55,11 +145,22 @@
   const scenes = new Map();
   document.querySelectorAll('svg[data-plate]').forEach(svg => {
     const name = svg.dataset.plate;
-    if (animations[name]) scenes.set(svg, {name, time: 0, draw: animations[name](svg), ratio: 0});
+    if (!animations[name]) return;
+    const scene = {name, time: 0, draw: animations[name](svg), ratio: 0};
+    scenes.set(svg, scene);
+    const tile = svg.closest('.programme-preview');
+    if (!tile) return;
+    const select = () => { preferred = scene; elapsed = 0; playback(); };
+    const release = () => { if (preferred === scene) preferred = null; };
+    tile.addEventListener('pointerenter', select);
+    tile.addEventListener('pointerleave', release);
+    tile.addEventListener('focusin', select);
+    tile.addEventListener('focusout', release);
   });
   if (!scenes.size) return;
-  let active, elapsed = 0;
-  const duration = {jackson: 10, kummer: 24.8};
+  let active, preferred, elapsed = 0;
+  const duration = {jackson: 10, kummer: document.querySelector('.plate-jackson') ? 24.8 : 8, interchange: 7.8, onsager: 19.6};
+  const steps = {kummer: 1.55, interchange: 1.95, onsager: 1.4};
   let paused = reduced.matches;
   let frame = null, previous = null;
   function draw(now) {
@@ -70,7 +171,7 @@
       active.time += dt;
       active.draw(active.time);
       elapsed += dt;
-      if (scenes.size>1 && elapsed >= (duration[active.name] || 8)) {
+      if (!preferred && scenes.size>1 && elapsed >= (duration[active.name] || 8)) {
         elapsed = 0;
         playback(true);
         return;
@@ -81,13 +182,14 @@
   function playback(advance=false) {
     const visible = [...scenes.values()].filter(s=>s.ratio>0);
 
+    if (preferred?.ratio === 0) preferred = null;
     const full = visible.filter(s=>s.ratio>=.7);
     const candidates = full.length ? full : visible.sort((a,b)=>b.ratio-a.ratio);
     const i = candidates.indexOf(active);
-    const choice = i < 0 ? candidates[0] : candidates[(i + Number(advance === true)) % candidates.length];
+    const choice = preferred || (i < 0 ? candidates[0] : candidates[(i + Number(advance === true)) % candidates.length]);
     if (choice!==active) elapsed = 0;
     if (active && choice!==active && !paused) {
-      const step = active.name === 'kummer' ? 1.55 : 0;
+      const step = steps[active.name];
       if (step) {
         active.time = Math.round(active.time/step)*step;
         active.draw(active.time);

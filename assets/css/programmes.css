@@ -103,20 +103,9 @@ body:has(.programme-gallery) #navbar { opacity: 1; }
 .programme-gallery {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(2.8rem, 6.2vw, 4.5rem) clamp(1.2rem, 3vw, 2.2rem);
+  gap: clamp(2.4rem, 5vw, 3.4rem) clamp(1.5rem, 4vw, 3rem);
 }
 .programmes:has(.programme-gallery) .research-bibliography { margin-top: 1rem; }
-.programmes .programme-intro {
-  max-width: 43em;
-  margin: 0 0 clamp(1.75rem, 4.4vw, 3rem);
-  font-size: 1.05rem;
-  line-height: 1.6;
-}
-.programme-gallery .programme-entry:only-child {
-  grid-column: 1 / -1;
-  width: min(100%, 22rem);
-  justify-self: center;
-}
 .programme-gallery .programme-preview h2 a { transition: color .2s; text-decoration-thickness: 1px; }
 .programme-gallery .programme-preview {
   position: relative;
@@ -130,13 +119,15 @@ body:has(.programme-gallery) #navbar { opacity: 1; }
   position: relative;
   margin: 0 auto .56rem;
   max-width: none;
-  height: clamp(10rem,22vw,13rem);
+  height: clamp(10rem,22vw,12.5rem);
   display: grid;
   place-items: center;
 }
 .programme-gallery .programme-plate > svg { height: 100%; min-height: 0; max-width: 21rem; }
+.programme-gallery .plate-interchange svg { height: 92%; }
 .programme-gallery .programme-preview h2 {
-  font: 400 clamp(1.22rem,2.36vw,1.48rem)/1.22 var(--serif);
+  color: var(--ink);
+  font: 400 clamp(1.18rem, 2.28vw, 1.37rem)/1.23 var(--serif);
   margin: 0 auto;
   max-width: 18em;
   letter-spacing: -.014em;
@@ -149,18 +140,17 @@ body:has(.programme-gallery) #navbar { opacity: 1; }
   position: absolute;
   inset: 0;
 }
-.programme-gallery .programme-preview h2 a:hover {
-  color: var(--ink);
-  text-decoration: none;
+.programme-gallery .programme-preview h2 a:is(:hover,:focus-visible) {
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
-@media (min-width: 760px) {
-  .programme-gallery { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .programme-gallery .programme-entry { grid-column: span 2; }
-  .programme-gallery .programme-preview h2 { min-height: 2.45em; display: grid; place-items: center; }
+@media (min-width: 36rem) {
+  .programme-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 759px) {
-  .programme-gallery .programme-plate { height: 11.3rem; }
-  .programme-gallery .programme-preview h2 { font-size: 1.4rem; }
+@media (max-width: 35.99rem) {
+  .programme-gallery .programme-plate { height: 11rem; }
+  .programme-gallery .programme-preview h2 { font-size: 1.3rem; }
 }
 /* Hom–Lie essay: set the examples as pairs, keeping the text first on narrow screens. */
 .detail-kummer {

@@ -1,0 +1,23 @@
+<line x1="172" y1="26" x2="172" y2="85" stroke="var(--dim)" stroke-width="1.45" /><line x1="172" y1="26" x2="285.18" y2="108.23" stroke="var(--ink)" stroke-width="1.55" /><line x1="172" y1="85" x2="207.27" y2="193.54" stroke="var(--teal)" stroke-width="1.55" />
+<line x1="285.18" y1="108.23" x2="229.06" y2="126.46" stroke="var(--dim)" stroke-width="1.45" /><line x1="285.18" y1="108.23" x2="241.95" y2="241.27" stroke="var(--ink)" stroke-width="1.55" /><line x1="229.06" y1="126.46" x2="136.73" y2="193.54" stroke="var(--teal)" stroke-width="1.55" />
+<line x1="241.95" y1="241.27" x2="207.27" y2="193.54" stroke="var(--dim)" stroke-width="1.45" /><line x1="241.95" y1="241.27" x2="102.05" y2="241.27" stroke="var(--ink)" stroke-width="1.55" /><line x1="207.27" y1="193.54" x2="114.94" y2="126.46" stroke="var(--teal)" stroke-width="1.55" />
+<line x1="102.05" y1="241.27" x2="136.73" y2="193.54" stroke="var(--dim)" stroke-width="1.45" /><line x1="102.05" y1="241.27" x2="58.82" y2="108.23" stroke="var(--ink)" stroke-width="1.55" /><line x1="136.73" y1="193.54" x2="172" y2="85" stroke="var(--teal)" stroke-width="1.55" />
+<line x1="58.82" y1="108.23" x2="114.94" y2="126.46" stroke="var(--dim)" stroke-width="1.45" /><line x1="58.82" y1="108.23" x2="172" y2="26" stroke="var(--ink)" stroke-width="1.55" /><line x1="114.94" y1="126.46" x2="229.06" y2="126.46" stroke="var(--teal)" stroke-width="1.55" /><line x1="172" y1="26" x2="285.18" y2="108.23" stroke="var(--warm)" stroke-width="2.3" data-active-edge=""/><circle cx="172" cy="26" r="3" fill="var(--dim)" data-site=""/>
+<circle cx="285.18" cy="108.23" r="3" fill="var(--dim)" data-site=""/>
+<circle cx="241.95" cy="241.27" r="3" fill="var(--dim)" data-site=""/>
+<circle cx="102.05" cy="241.27" r="3" fill="var(--dim)" data-site=""/>
+<circle cx="58.82" cy="108.23" r="3" fill="var(--dim)" data-site=""/>
+<circle cx="172" cy="85" r="3" fill="var(--dim)" data-site=""/>
+<circle cx="229.06" cy="126.46" r="3" fill="var(--dim)" data-site=""/>
+<circle cx="207.27" cy="193.54" r="3" fill="var(--dim)" data-site=""/>
+<circle cx="136.73" cy="193.54" r="3" fill="var(--dim)" data-site=""/>
+<circle cx="114.94" cy="126.46" r="3" fill="var(--dim)" data-site=""/><g transform="translate(172 26)" data-label=""><circle cx="0" cy="0" r="14.75" fill="var(--warm)" stroke="var(--warm)" stroke-width="1.6" /><text x="0" y="5.6" fill="white" font-size="17.5" >1</text></g>
+<g transform="translate(285.18 108.23)" data-label=""><circle cx="0" cy="0" r="14.75" fill="var(--base)" stroke="var(--ink)" stroke-width="1.6" /><text x="0" y="5.6" fill="var(--ink)" font-size="17.5" >2</text></g>
+<g transform="translate(241.95 241.27)" data-label=""><circle cx="0" cy="0" r="14.75" fill="var(--base)" stroke="var(--ink)" stroke-width="1.6" /><text x="0" y="5.6" fill="var(--ink)" font-size="17.5" >3</text></g>
+<g transform="translate(102.05 241.27)" data-label=""><circle cx="0" cy="0" r="14.75" fill="var(--base)" stroke="var(--ink)" stroke-width="1.6" /><text x="0" y="5.6" fill="var(--ink)" font-size="17.5" >4</text></g>
+<g transform="translate(58.82 108.23)" data-label=""><circle cx="0" cy="0" r="14.75" fill="var(--base)" stroke="var(--ink)" stroke-width="1.6" /><text x="0" y="5.6" fill="var(--ink)" font-size="17.5" >5</text></g>
+<g transform="translate(172 85)" data-label=""><circle cx="0" cy="0" r="14.75" fill="var(--base)" stroke="var(--teal)" stroke-width="1.6" /><text x="0" y="5.6" fill="var(--ink)" font-size="17.5" >6</text></g>
+<g transform="translate(229.06 126.46)" data-label=""><circle cx="0" cy="0" r="14.75" fill="var(--base)" stroke="var(--teal)" stroke-width="1.6" /><text x="0" y="5.6" fill="var(--ink)" font-size="17.5" >7</text></g>
+<g transform="translate(207.27 193.54)" data-label=""><circle cx="0" cy="0" r="14.75" fill="var(--base)" stroke="var(--teal)" stroke-width="1.6" /><text x="0" y="5.6" fill="var(--ink)" font-size="17.5" >8</text></g>
+<g transform="translate(136.73 193.54)" data-label=""><circle cx="0" cy="0" r="14.75" fill="var(--base)" stroke="var(--teal)" stroke-width="1.6" /><text x="0" y="5.6" fill="var(--ink)" font-size="17.5" >9</text></g>
+<g transform="translate(114.94 126.46)" data-label=""><circle cx="0" cy="0" r="14.75" fill="var(--base)" stroke="var(--teal)" stroke-width="1.6" /><text x="0" y="5.6" fill="var(--ink)" font-size="17.5" >10</text></g>
