@@ -7,6 +7,7 @@ hide_description: true
 nav: true
 nav_order: 2
 preprints_visible: true # Set to false to hide the list.
+infinite_cycles_visible: false # Set to true to restore both infinite-cycle manuscripts.
 ---
 
 <section class="research-overview" aria-label="Research interests">
@@ -82,7 +83,11 @@ preprints_visible: true # Set to false to hide the list.
     <h2 id="manuscripts-in-preparation-heading">Manuscripts in preparation</h2>
   </header>
   <div class="research-bibliography__list">
-    {% bibliography --template bib_research --group_by none --query @*[entry_kind=manuscript] %}
+    {% if page.infinite_cycles_visible %}
+      {% bibliography --template bib_research --group_by none --query @*[entry_kind=manuscript] %}
+    {% else %}
+      {% bibliography --template bib_research --group_by none --query @*[entry_kind=manuscript&&key!=Zhu2026InfiniteCycles&&key!=ZhuAbsenceInfiniteCyclesZ2] %}
+    {% endif %}
   </div>
 </section>
 
