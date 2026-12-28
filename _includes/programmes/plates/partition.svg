@@ -1,0 +1,21 @@
+<rect x="101" y="8" width="28" height="28" fill="var(--blue)" stroke="var(--ink)" stroke-width="1.35" fill-opacity="0.065" />
+<rect x="129" y="8" width="28" height="28" fill="var(--blue)" stroke="var(--ink)" stroke-width="1.35" fill-opacity="0.065" />
+<rect x="157" y="8" width="28" height="28" fill="var(--blue)" stroke="var(--ink)" stroke-width="1.35" fill-opacity="0.065" />
+<rect x="185" y="8" width="28" height="28" fill="var(--blue)" stroke="var(--ink)" stroke-width="1.35" fill-opacity="0.065" />
+<rect x="101" y="36" width="28" height="28" fill="var(--blue)" stroke="var(--ink)" stroke-width="1.35" fill-opacity="0.065" />
+<rect x="129" y="36" width="28" height="28" fill="var(--blue)" stroke="var(--ink)" stroke-width="1.35" fill-opacity="0.065" />
+<rect x="101" y="64" width="28" height="28" fill="var(--blue)" stroke="var(--ink)" stroke-width="1.35" fill-opacity="0.065" /><rect x="213" y="8" width="28" height="28" fill="var(--warm)" stroke="var(--warm)" stroke-width="1.35" fill-opacity="0.21" data-extra="" opacity="0"/>
+<rect x="157" y="36" width="28" height="28" fill="var(--warm)" stroke="var(--warm)" stroke-width="1.35" fill-opacity="0.21" data-extra="" opacity="0"/>
+<rect x="129" y="64" width="28" height="28" fill="var(--warm)" stroke="var(--warm)" stroke-width="1.35" fill-opacity="0.21" data-extra="" opacity="0"/><text x="172" y="124" fill="var(--ink)" font-size="21" data-partition="">λ = (4, 2, 1)</text><line x1="21" y1="174" x2="323" y2="174" stroke="var(--dim)" stroke-width="1.5" /><circle cx="31" cy="174" r="6.6" fill="var(--blue)" stroke="var(--blue)" stroke-width="1.5"/><text x="31" y="204" fill="var(--ink)" font-size="17" >−5</text>
+<circle cx="59" cy="174" r="6.6" fill="var(--blue)" stroke="var(--blue)" stroke-width="1.5"/><text x="59" y="204" fill="var(--ink)" font-size="17" >−4</text>
+<circle cx="87" cy="174" r="6.6" fill="var(--base)" stroke="var(--blue)" stroke-width="1.5"/><text x="87" y="204" fill="var(--ink)" font-size="17" >−3</text>
+<circle cx="115" cy="174" r="6.6" fill="var(--base)" stroke="var(--blue)" stroke-width="1.5"/><text x="115" y="204" fill="var(--ink)" font-size="17" >−2</text>
+<circle cx="143" cy="174" r="6.6" fill="var(--base)" stroke="var(--blue)" stroke-width="1.5"/><text x="143" y="204" fill="var(--ink)" font-size="17" >−1</text>
+<circle cx="171" cy="174" r="6.6" fill="var(--base)" stroke="var(--blue)" stroke-width="1.5"/><text x="171" y="204" fill="var(--ink)" font-size="17" >0</text>
+<circle cx="199" cy="174" r="6.6" fill="var(--base)" stroke="var(--blue)" stroke-width="1.5"/><text x="199" y="204" fill="var(--ink)" font-size="17" >1</text>
+<circle cx="227" cy="174" r="6.6" fill="var(--base)" stroke="var(--blue)" stroke-width="1.5"/><text x="227" y="204" fill="var(--ink)" font-size="17" >2</text>
+<circle cx="255" cy="174" r="6.6" fill="var(--base)" stroke="var(--blue)" stroke-width="1.5"/><text x="255" y="204" fill="var(--ink)" font-size="17" >3</text>
+<circle cx="283" cy="174" r="6.6" fill="var(--base)" stroke="var(--blue)" stroke-width="1.5"/><text x="283" y="204" fill="var(--ink)" font-size="17" >4</text>
+<circle cx="311" cy="174" r="6.6" fill="var(--base)" stroke="var(--blue)" stroke-width="1.5"/><text x="311" y="204" fill="var(--ink)" font-size="17" >5</text><text x="12" y="179" fill="var(--ink)" font-size="18" >⋯</text><text x="332" y="179" fill="var(--ink)" font-size="18" >⋯</text><circle cx="255" cy="174" r="7.5" fill="var(--warm)" data-particle=""/>
+<circle cx="171" cy="174" r="7.5" fill="var(--blue)" data-particle=""/>
+<circle cx="115" cy="174" r="7.5" fill="var(--blue)" data-particle=""/>

@@ -13,6 +13,7 @@
   const positions = nodes => nodes.map(el => ['cx','cy'].map(k => Number(el.getAttribute(k))));
   const lerp = (a,b,u) => a+(b-a)*u;
   const ease = t => (1-Math.cos(Math.PI*Math.max(0,Math.min(1,t)))) / 2;
+  const chargeStep = 1.45;
   const animations = {
     interchange(svg) {
       const sites = positions(list(svg, 'site'));
@@ -41,6 +42,96 @@
         set(line,'opacity', 1-u*.85);
         translate(tokens[i],[lerp(a[0],b[0],u)-dy*lift,lerp(a[1],b[1],u)+dx*lift]);
         translate(tokens[j],[lerp(b[0],a[0],u)+dy*lift,lerp(b[1],a[1],u)-dx*lift]);
+      };
+    },
+    partition(svg) {
+      const squares = list(svg, 'extra');
+      const particles = list(svg, 'particle');
+      const from = positions(particles);
+      const label = svg.querySelector('[data-partition]');
+      const shape = [4,2,1];
+      const oneStep = Number(squares[0].getAttribute('width'));
+      // Add one box to each of the three rows, then undo the same moves in reverse.
+      return time => {
+        const t = (time/1.9)%6, k = Math.floor(t);
+        const progress = k+ease((t-k-.25)/.52);
+        const n = Math.min(progress,6-progress);
+        const row = k<3 ? k : 5-k;
+        const parts = shape.map((length,i) => {
+          const u = Math.max(0,Math.min(n-i,1));
+          const colour = i===row ? 'var(--warm)' : 'var(--blue)';
+          set(squares[i],'opacity',u);
+          set(squares[i],'fill',colour);
+          set(squares[i],'stroke',colour);
+          set(particles[i],'fill',colour);
+          place(particles[i],from[i][0]+oneStep*u,from[i][1]);
+          return length + Math.round(u);
+        });
+        const name = 'λ = ('+parts.join(', ')+')';
+        if (label.textContent !== name) label.textContent = name;
+      };
+    },
+    vertex(svg) {
+      const columns = list(svg,'charge').map(group=>({
+        charge: Number(group.dataset.charge),
+        dots: Array.from(group.querySelectorAll('[data-levels] circle')),
+        title: group.querySelector('[data-charge-label]'),
+        levels: group.querySelector('[data-levels]'),
+        base: group.querySelector('[data-ground]')
+      }));
+      const degrees = list(svg,'degree');
+      const trace = svg.querySelector('[data-trace]');
+      const pen = svg.querySelector('[data-nib]');
+      const ruler = svg.querySelector('[data-projection]');
+      const x = m=>172+43*m, y = m=>187-17*m*m;
+      const last = columns.length-1;
+      const at = i => last - Math.abs(i%(2*last)-last);
+      let previous = -1;
+      return time => {
+        const t = time / chargeStep + 1;
+        const step = Math.floor(t), phase = t-step;
+        const from = columns[at(step)], to = columns[at(step+1)];
+        if (step!==previous) {
+          previous = step;
+          for (const c of columns) {
+            set(c.levels,'opacity',1);
+            set(c.base,'fill','var(--teal)');
+            set(c.base,'r',4.8);
+            set(c.title,'fill','var(--ink)');
+            if (c===from || c===to) continue;
+            for (const dot of c.dots) {
+              set(dot,'r',3.2);
+              set(dot,'opacity',.38);
+            }
+          }
+        }
+        // The pen follows d = m². The points themselves are discrete:
+        // only the columns at integral charges carry states.
+        const u = ease(phase/.52);
+        const a = from.charge, b = to.charge;
+        const m = lerp(a,b,u);
+        place(pen,x(m),y(m));
+        const tail = lerp(a,b,ease((phase-.36)/.54));
+        set(trace,'d','M'+x(tail)+' '+y(tail)+' Q'+x((tail+m)/2)+' '+
+          (187-17*tail*m)+' '+x(m)+' '+y(m));
+        const selected = u<.5 ? from : to;
+        const q = selected.charge;
+        set(ruler,'d','M34 '+y(q)+' H'+x(q)+' V193');
+        set(ruler,'opacity',.7*(1-Math.sin(Math.PI*u)));
+        set(from.title,'fill',selected===from ? 'var(--warm)' : 'var(--ink)');
+        set(to.title,'fill',selected===to ? 'var(--warm)' : 'var(--ink)');
+        for (const d of degrees) set(d,'fill',Number(d.dataset.degree)===q*q ? 'var(--warm)' : 'var(--ink)');
+
+        // Reveal the successive levels from the bottom of the new column.
+        for (const dot of from.dots) {
+          set(dot,'r',4.1-.9*u);
+          set(dot,'opacity',1-.62*u);
+        }
+        to.dots.forEach((dot,i)=>{
+          const level = ease((phase-.46-.36*i/Math.max(1,to.dots.length-1))/.18);
+          set(dot,'r',3.2+.9*level+1.6*Math.sin(Math.PI*level));
+          set(dot,'opacity',.38+.62*level);
+        });
       };
     },
     icosahedron(svg) {
@@ -159,8 +250,11 @@
   });
   if (!scenes.size) return;
   let active, preferred, elapsed = 0;
-  const duration = {jackson: 10, kummer: document.querySelector('.plate-jackson') ? 24.8 : 8, interchange: 7.8, onsager: 19.6};
-  const steps = {kummer: 1.55, interchange: 1.95, onsager: 1.4};
+  const steps = {kummer: 1.55, interchange: 1.95, onsager: 1.4, partition: 1.9, vertex: chargeStep};
+  const duration = {
+    jackson: 10, kummer: document.querySelector('.plate-jackson') ? 24.8 : 8,
+    interchange: 7.8, onsager: 19.6, partition: steps.partition * 6, vertex: chargeStep * 6
+  };
   let paused = reduced.matches;
   let frame = null, previous = null;
   function draw(now) {
