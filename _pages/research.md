@@ -8,6 +8,7 @@ nav: true
 nav_order: 2
 preprints_visible: true # Set to false to hide the list.
 infinite_cycles_visible: false # Set to true to restore both infinite-cycle manuscripts.
+notes_visible: false # Set to true to restore the collapsible Notes and results section.
 ---
 
 <section class="research-overview" aria-label="Research interests">
@@ -91,6 +92,7 @@ infinite_cycles_visible: false # Set to true to restore both infinite-cycle manu
   </div>
 </section>
 
+{% if page.notes_visible %}
 <section id="notes" aria-labelledby="notes-heading">
   <details class="research-notes">
     <summary class="research-bibliography__heading">
@@ -101,6 +103,7 @@ infinite_cycles_visible: false # Set to true to restore both infinite-cycle manu
     </div>
   </details>
 </section>
+{% endif %}
 
 <section id="thesis" class="research-thesis" aria-labelledby="thesis-heading">
   <h2 id="thesis-heading">Thesis</h2>
