@@ -3,7 +3,7 @@ layout: programme
 permalink: /projects/
 title: Projects
 heading: Research programmes
-description: The Aldous property and spectral gaps, the boson–fermion correspondence, vertex operator representations, equiangular lines, q-Onsager algebras, and arithmetic Hom–Lie algebras.
+description: The Aldous property and spectral gaps, the boson–fermion correspondence, vertex operator representations, equiangular lines, q-Onsager algebras, the Hurwitz composition problem, and arithmetic Hom–Lie algebras.
 nav: true
 nav_order: 3
 illustrations:
@@ -32,6 +32,11 @@ illustrations:
     slug: q-onsager-algebras
     plate: onsager
     alt: Two hexagons show the twelve PBW orders, with adjacent blocks exchanging places.
+    order: 8
+  - title: The Hurwitz composition problem
+    slug: hurwitz-composition
+    plate: product
+    alt: Multiplying two complex numbers adds their angles and multiplies their lengths.
     order: 9
 ---
 

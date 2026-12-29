@@ -195,6 +195,30 @@
         });
       };
     },
+    product(svg) {
+      const vectors = list(svg,'complex').map(group => ({
+        foot: group.querySelector('path'), ray: group.querySelector('line'),
+        tip: group.querySelector('circle'), name: group.querySelector('text')
+      }));
+      const origin = [172,116], unit = 62;
+      function drawVector({foot,ray,tip,name},r,theta) {
+        const u = Math.cos(theta), v = -Math.sin(theta);
+        const x = origin[0]+unit*r*u, y = origin[1]+unit*r*v;
+        set(foot,'d','M172 116 H'+x+' V'+y);
+        connect(ray,origin,[x,y]);
+        place(tip,x,y);
+        set(name,'x',x+17*u);
+        set(name,'y',y+17*v+6);
+      }
+      return time => {
+        const t = time*Math.PI/7;
+        const r = 1.42+.10*Math.sin(2*t), s = .77+.12*Math.cos(t);
+        const a = .7+.23*Math.cos(t), b = 2.53+.76*Math.sin(t);
+        drawVector(vectors[0],r,a);
+        drawVector(vectors[1],s,b);
+        drawVector(vectors[2],r*s,a+b);
+      };
+    },
     jackson(svg) {
       const line = svg.querySelector('[data-secant]');
       const dot = svg.querySelector('[data-moving]');
