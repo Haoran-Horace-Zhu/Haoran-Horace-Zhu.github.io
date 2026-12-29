@@ -7,6 +7,9 @@
   {% else %}
     {% assign publication_url = entry.pdf | prepend: '/assets/pdf/' | relative_url %}
   {% endif %}
+{% elsif entry.arxiv and entry.journal contains '(to appear)' %}
+  {% comment %}A forthcoming paper's DOI may not resolve yet. Keep its title linked to the preprint.{% endcomment %}
+  {% assign publication_url = entry.arxiv | prepend: 'https://arxiv.org/abs/' %}
 {% elsif entry.doi %}
   {% if entry.doi contains '://' %}
     {% assign publication_url = entry.doi %}
