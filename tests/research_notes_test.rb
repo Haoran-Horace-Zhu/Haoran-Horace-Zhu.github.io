@@ -165,8 +165,14 @@ class ResearchNotesTest < Minitest::Test
     page = File.read(File.expand_path('../_pages/research.md', __dir__))
     assert_operator page.index('id="preprints"'), :<, page.index('id="notes"')
     assert_operator page.index('id="notes"'), :<, page.index('id="thesis"')
-    assert_includes page, 'Notes and results <span class="research-notes__status">(not intended for publication)</span>'
-    assert_includes page, '--group_by none --query @*[entry_kind=note]'
+    section = page[/<section id="notes".*?<\/section>/m]
+    refute_nil section
+    notes = section[/<details\b.*?<\/details>/m]
+    refute_nil notes
+    refute_match(/<details[^>]*\bopen\b/, notes)
+    summary = notes[/<summary\b.*?<\/summary>/m]
+    assert_includes summary, 'Notes and results <span class="research-notes__status">(not intended for publication)</span>'
+    assert_includes notes, '--group_by none --query @*[entry_kind=note]'
   end
 
   def test_preprints_are_visible_without_expanding_a_control

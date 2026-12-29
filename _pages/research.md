@@ -91,13 +91,15 @@ infinite_cycles_visible: false # Set to true to restore both infinite-cycle manu
   </div>
 </section>
 
-<section id="notes" class="research-notes" aria-labelledby="notes-heading">
-  <header class="research-bibliography__heading">
-    <h2 id="notes-heading">Notes and results <span class="research-notes__status">(not intended for publication)</span></h2>
-  </header>
-  <div class="research-bibliography__list">
-    {% bibliography --template bib_research --group_by none --query @*[entry_kind=note] %}
-  </div>
+<section id="notes" aria-labelledby="notes-heading">
+  <details class="research-notes">
+    <summary class="research-bibliography__heading">
+      <h2 id="notes-heading">Notes and results <span class="research-notes__status">(not intended for publication)</span></h2>
+    </summary>
+    <div class="research-bibliography__list">
+      {% bibliography --template bib_research --group_by none --query @*[entry_kind=note] %}
+    </div>
+  </details>
 </section>
 
 <section id="thesis" class="research-thesis" aria-labelledby="thesis-heading">
