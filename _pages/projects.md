@@ -28,11 +28,6 @@ illustrations:
     plate: icosahedron
     alt: The six lines through opposite vertices of a regular icosahedron meet at equal acute angles.
     order: 6
-  - title: q-Onsager algebras
-    slug: q-onsager-algebras
-    plate: onsager
-    alt: Two hexagons show the twelve PBW orders, with adjacent blocks exchanging places.
-    order: 8
 ---
 
 {% assign programmes = page.illustrations | concat: site.projects | sort: 'order' %}
