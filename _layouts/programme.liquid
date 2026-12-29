@@ -13,7 +13,16 @@ layout: default
     </div>
   </header>
   <div class="research-bibliography">
-    {% if page.collection == 'projects' %}
+    {% if page.presentation == 'catalogue' %}
+      <div class="programme-catalogue" id="papers">
+        {% include programmes/figure.liquid topic=page gallery=true %}
+        <div class="catalogue-entries">
+          {% for key in page.papers %}
+            {% include programmes/paper.liquid key=key %}
+          {% endfor %}
+        </div>
+      </div>
+    {% elsif page.collection == 'projects' %}
       <article class="programme-body">
         {{ content }}
       </article>

@@ -33,11 +33,6 @@ illustrations:
     plate: onsager
     alt: Two hexagons show the twelve PBW orders, with adjacent blocks exchanging places.
     order: 8
-  - title: The Hurwitz composition problem
-    slug: hurwitz-composition
-    plate: product
-    alt: Multiplying two complex numbers adds their angles and multiplies their lengths.
-    order: 9
 ---
 
 {% assign programmes = page.illustrations | concat: site.projects | sort: 'order' %}

@@ -164,6 +164,54 @@ body:has(.programme-gallery) #navbar { opacity: 1; }
   .programme-gallery .programme-plate { height: 11rem; }
   .programme-gallery .programme-preview h2 { font-size: 1.3rem; }
 }
+.programme-detail:has(.programme-catalogue) { max-width: 55rem; margin-inline: auto; }
+.programme-detail:has(.programme-catalogue) .programme-head h1 {
+  color: var(--ink);
+  font: 400 clamp(1.95rem, 4.8vw, 2.65rem)/1.14 var(--serif);
+  letter-spacing: -.027em;
+}
+.programme-catalogue {
+  display: grid;
+  align-items: start;
+  grid-template-columns: 33% minmax(0,1fr);
+  gap: clamp(2rem, 5vw, 3.25rem);
+  margin-top: clamp(1.75rem, 4vw, 2.5rem);
+}
+.programme-catalogue .programme-plate {
+  position: sticky;
+  top: 6rem;
+  margin: 0 auto;
+  width: 100%;
+}
+.programme-catalogue .catalogue-entries {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 1.4rem;
+}
+.programme-catalogue ol.bibliography > li { border: 0; padding: 0; }
+.programme-catalogue .bib-entry { min-width: 0; scroll-margin-top: 5rem; }
+.programme-catalogue .bib-entry .bib-entry__title {
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 1.04rem;
+  line-height: 1.5;
+  letter-spacing: -.009em;
+  margin-bottom: .15rem;
+  text-wrap: pretty;
+}
+.programme-catalogue .bib-entry__panel { overflow-wrap: anywhere; }
+.programme-catalogue .bib-entry__panel mjx-container[display="true"] { overflow-x: auto; }
+.programme-catalogue .bib-entry__actions { margin-top: .2rem; }
+@media (max-width: 47.99rem) {
+  .programme-catalogue { grid-template-columns: minmax(0,1fr); gap: 1.65rem; }
+  .programme-catalogue .programme-plate { position: static; max-width: 15rem; }
+}
+@media (max-width: 35rem) {
+  /* On a phone, put the papers under the title. The gallery already shows the illustration. */
+  .programme-catalogue .programme-plate { display: none; }
+}
+
 /* Hom–Lie essay: set the examples as pairs, keeping the text first on narrow screens. */
 .detail-kummer {
   max-width: 49.5rem;

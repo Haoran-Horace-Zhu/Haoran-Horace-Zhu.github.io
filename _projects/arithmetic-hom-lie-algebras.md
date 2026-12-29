@@ -1,5 +1,6 @@
 ---
 layout: "programme"
+presentation: catalogue
 title: "Hom–Lie algebras and arithmetic analogues"
 gallery_title: "Arithmetic Hom–Lie algebras"
 order: 10
@@ -9,7 +10,7 @@ jackson:
   alt: "A moving secant on the parabola approaches the tangent at (1, 1)."
   caption: "As $q$ approaches $1$, the slope $1+q$ of the secant tends to $2$, the slope of the tangent at $(1,1)$."
 caption: "On a circle of twelve roots, a step of five takes us through all twelve. A step of six sends us back and forth between two opposite roots."
-description: "How a change to the product rule leads to Hom–Lie algebras, and why a half-turn matters in Larsson’s conjecture on Kummer covers."
+description: "Papers on Hom–Lie algebras, their arithmetic analogues, and related Hom and BiHom structures."
 papers_heading: "Papers"
 numbered_papers: true
 papers:
@@ -21,6 +22,7 @@ papers:
   - GaiLiSunWangZhu2025Toda
 ---
 
+{% comment %}
 I like to start with a secant to a parabola. In a first course in calculus we let the two points come together to find the tangent. To see where the twist in a Hom–Lie algebra comes from, it helps to keep them apart for a little longer.
 
 <div class="study-example" markdown="block">
@@ -99,3 +101,4 @@ In the classical Toda lattice the Lax matrix changes with time, but its eigenval
 
 *Remark.* I’m happy to leave things here for now. I’m not sure yet which problem I’d like to take up next in this area.
 {: #remark }
+{% endcomment %}

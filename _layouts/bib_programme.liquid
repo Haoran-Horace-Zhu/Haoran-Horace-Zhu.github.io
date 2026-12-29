@@ -1,7 +1,8 @@
 ---
 ---
+{% if page.presentation == 'catalogue' %}{% assign name_tag = 'h2' %}{% else %}{% assign name_tag = 'h3' %}{% endif %}
 <article class="bib-entry" id="{{ entry.key }}" data-paper-key="{{ entry.key }}" aria-labelledby="title-{{ entry.key }}">
-  <h3 class="bib-entry__title" id="title-{{ entry.key }}">{{ entry.title | markdownify | remove: '<p>' | remove: '</p>' }}</h3>
+  <{{ name_tag }} class="bib-entry__title" id="title-{{ entry.key }}">{{ entry.title | markdownify | remove: '<p>' | remove: '</p>' }}</{{ name_tag }}>
   {% if entry.coauthors %}
     <p class="bib-entry__coauthors">with {{ entry.coauthors | markdownify | remove: '<p>' | remove: '</p>' }}</p>
   {% endif %}
