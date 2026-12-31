@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-I will attend the [NCTS International Conference on Combinatorics]({{ '/assets/pdf/ncts-combinatorics-2026-programme.pdf' | relative_url }}) at National Taiwan University in Taipei on 28–30 December 2026.
+I attended the [NCTS International Conference on Combinatorics]({{ '/assets/pdf/ncts-combinatorics-2026-programme.pdf' | relative_url }}) at National Taiwan University in Taipei, 28–30 December 2026.
