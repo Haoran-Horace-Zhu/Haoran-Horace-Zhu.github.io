@@ -32,5 +32,5 @@ social: true
 
 I am a PhD student in Mathematics at Nanyang Technological University, working under the supervision of [Professor Gary Greaves](https://grwgrvs.github.io/). My research lies at the interface of combinatorics, probability, and mathematical physics.
 
-Happy New Year! Wishing you good health and beautiful mathematics in 2027.
+{% include new_year_2027.liquid %}
 
