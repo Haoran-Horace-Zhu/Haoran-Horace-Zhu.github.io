@@ -1,0 +1,25 @@
+<g fill="none" stroke="var(--dim)" stroke-width="1.4">
+  <path d="M76 116 124 32.86H220L268 116 220 199.14H124Z"/>
+  <path d="M76 116H268M124 32.86 220 199.14M124 199.14 220 32.86" stroke-dasharray="3 4"/>
+</g>
+<g fill="var(--ink)" font-style="italic" font-size="21">
+  <text x="99" y="36">β</text>
+  <text x="260" y="36">α + β</text>
+  <text x="292" y="123">α</text>
+  <text x="248" y="210">−β</text>
+  <text x="78" y="210">−α − β</text>
+  <text x="48" y="123">−α</text>
+</g>
+<g stroke="var(--teal)" stroke-width="1.9">
+  <circle cx="172" cy="116" r="10.5" fill="var(--base)"/>
+  <circle cx="172" cy="116" r="4" fill="var(--teal)"/>
+</g>
+<line data-string="" x1="124" y1="32.86" x2="220" y2="32.86" stroke="var(--warm)" stroke-width="2.6"/>
+<g fill="var(--blue)">
+  <circle data-weight="" cx="124" cy="32.86" r="6.6" fill="var(--warm)"/>
+  <circle data-weight="" cx="220" cy="32.86" r="6.6"/>
+  <circle data-weight="" cx="268" cy="116" r="6.6"/>
+  <circle data-weight="" cx="220" cy="199.14" r="6.6"/>
+  <circle data-weight="" cx="124" cy="199.14" r="6.6"/>
+  <circle data-weight="" cx="76" cy="116" r="6.6"/>
+</g>

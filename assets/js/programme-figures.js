@@ -195,6 +195,64 @@
         });
       };
     },
+    weights(svg) {
+      const nodes = list(svg, 'weight');
+      const weights = positions(nodes);
+      const string = svg.querySelector('[data-string]');
+      return time => {
+        const t = time / 1.5;
+        const i = Math.floor(t) % nodes.length;
+        const j = (i + 1) % nodes.length;
+        const u = ease((t % 1 - .15) / .7);
+        const a = weights[i], b = weights[j];
+        connect(string, a, [lerp(a[0],b[0],u), lerp(a[1],b[1],u)]);
+        nodes.forEach((node,k) => {
+          const value = k === i ? 1-u : k === j ? u : 0;
+          set(node, 'fill', value > .5 ? 'var(--warm)' : 'var(--blue)');
+          set(node, 'r', 6.6 + 2.2 * value);
+        });
+      };
+    },
+    shells(svg) {
+      const layers = list(svg,'level').map(group=>({
+        circles: group.querySelectorAll('circle'), count: group.querySelector('text')
+      }));
+      const edges = list(svg,'step').map(group=>{
+        // Trace each of the original edges as a path from layer d to d+1.
+        const pen = group.cloneNode(true);
+        pen.removeAttribute('data-step');
+        group.after(pen);
+        pen.querySelectorAll('line').forEach(line=>{
+          set(line,'stroke','var(--teal)');
+          set(line,'stroke-width',1.9);
+          set(line,'stroke-dasharray','1 1');
+        });
+        return pen;
+      });
+      let previous = -1;
+      return time => {
+        const t = (time/1.55)%6;
+        const current = Math.min(4,Math.floor(t));
+        if (previous !== current) {
+          previous = current;
+          layers.forEach(({circles,count},i)=>{
+            const c = i===0 ? 'var(--warm)' : i===current ? 'var(--teal)' : 'var(--blue)';
+            set(count,'fill',i===current ? c : 'var(--ink)');
+            set(count,'font-weight',i===current ? 'bold' : 'normal');
+            circles.forEach(dot=>{
+              set(dot,'fill',i<=current ? c : 'var(--base)');
+              set(dot,'stroke',c);
+              set(dot,'r',i===current ? 9.2 : 7);
+            });
+          });
+        }
+        edges.forEach((pen,i)=>{
+          const u = ease((t-i-.3)/.7);
+          set(pen,'stroke-dashoffset',1-u);
+          set(pen,'opacity',u===0 ? 0 : i<current ? .35 : 1);
+        });
+      };
+    },
     product(svg) {
       const vectors = list(svg,'complex').map(group => ({
         foot: group.querySelector('path'), ray: group.querySelector('line'),
@@ -274,9 +332,9 @@
   });
   if (!scenes.size) return;
   let active, preferred, elapsed = 0;
-  const steps = {kummer: 1.55, interchange: 1.95, onsager: 1.4, partition: 1.9, vertex: chargeStep};
+  const steps = {weights: 1.5, shells: 1.55, kummer: 1.55, interchange: 1.95, onsager: 1.4, partition: 1.9, vertex: chargeStep};
   const duration = {
-    jackson: 10, kummer: document.querySelector('.plate-jackson') ? 24.8 : 8,
+    weights: 9, shells: 9.3, jackson: 10, kummer: document.querySelector('.plate-jackson') ? 24.8 : 8,
     interchange: 7.8, onsager: 19.6, partition: steps.partition * 6, vertex: chargeStep * 6
   };
   let paused = reduced.matches;

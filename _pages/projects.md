@@ -3,7 +3,7 @@ layout: programme
 permalink: /projects/
 title: Projects
 heading: Research programmes
-description: The Aldous property and spectral gaps, the boson–fermion correspondence, vertex operator representations, equiangular lines, q-Onsager algebras, the Hurwitz composition problem, and arithmetic Hom–Lie algebras.
+description: The Aldous property and spectral gaps, the boson–fermion correspondence, vertex operator representations, Lie algebras and their representations, equiangular lines, association schemes and distance-regular graphs, q-Onsager algebras, the Hurwitz composition problem, and arithmetic Hom–Lie algebras.
 nav: true
 nav_order: 3
 illustrations:
@@ -23,11 +23,21 @@ illustrations:
     plate: vertex
     alt: Each column shows the degrees at a given charge m in the basic representation of affine sl₂. The lowest degree is m².
     order: 4
+  - title: Lie algebras and their representations
+    slug: lie-algebras-and-their-representations
+    plate: weights
+    alt: The adjoint representation of sl₃ has six non-zero weights forming a regular hexagon. The double circle at the centre marks the zero weight of multiplicity two.
+    order: 5
   - title: Equiangular lines and Seidel matrices
     slug: equiangular-lines
     plate: icosahedron
     alt: The six lines through opposite vertices of a regular icosahedron meet at equal acute angles.
     order: 6
+  - title: Association schemes and distance-regular graphs
+    slug: association-schemes
+    plate: shells
+    alt: The distance layers of a four-dimensional cube about a vertex have sizes 1, 4, 6, 4 and 1.
+    order: 7
 ---
 
 {% assign programmes = page.illustrations | concat: site.projects | sort: 'order' %}
